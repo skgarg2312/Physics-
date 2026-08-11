@@ -1,12 +1,13 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Motion Simulator</title>
+<title>Physics Motion Simulator</title>
 
 <style>
+
 *{
     box-sizing:border-box;
 }
@@ -20,39 +21,39 @@ body{
 
 .app{
     width:100%;
-    max-width:800px;
+    max-width:900px;
     margin:auto;
     padding:10px;
 }
 
-/* Header */
+/* HEADER */
 
 .header{
     text-align:center;
-    margin-bottom:10px;
+    margin-bottom:12px;
 }
 
 .header h1{
     margin:0;
-    font-size:28px;
+    font-size:27px;
 }
 
 .header p{
-    margin:4px;
+    margin:5px 0 0;
     color:#666;
 }
 
-/* Card */
+/* CARD */
 
 .card{
     background:white;
-    border:1px solid #d8dde3;
+    border:1px solid #d9dee5;
     border-radius:14px;
-    padding:12px;
+    padding:13px;
     margin-bottom:10px;
 }
 
-/* Controls */
+/* CONTROLS */
 
 .controls{
     display:grid;
@@ -69,13 +70,12 @@ body{
 
 .inputRow{
     display:flex;
-    gap:7px;
     align-items:center;
+    gap:7px;
 }
 
 input[type="range"]{
-    flex:1;
-    min-width:0;
+    width:100%;
     accent-color:#1976d2;
 }
 
@@ -86,36 +86,59 @@ input[type="range"]{
     border-radius:7px;
 }
 
-/* Equation */
+/* EQUATION SELECTOR */
+
+.equationButtons{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:7px;
+}
+
+.equationButtons button{
+    padding:9px 5px;
+    border:1px solid #ccd2d9;
+    background:white;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.equationButtons button.active{
+    background:#1976d2;
+    color:white;
+    border-color:#1976d2;
+}
+
+/* EQUATION */
 
 .equation{
     text-align:center;
 }
 
 .formula{
-    font-size:36px;
+    font-size:34px;
     font-weight:bold;
 }
 
 .calculation{
-    margin-top:5px;
     color:#666;
+    margin-top:6px;
     font-size:15px;
 }
 
-/* Scene */
+/* MOTION SCENE */
 
 .scene{
     height:240px;
     position:relative;
     overflow:hidden;
     background:white;
-    border:1px solid #d8dde3;
+    border:1px solid #d9dee5;
     border-radius:14px;
     margin-bottom:10px;
 }
 
-/* Road */
+/* ROAD */
 
 .road{
     position:absolute;
@@ -143,14 +166,14 @@ input[type="range"]{
     );
 }
 
-/* Car */
+/* CAR */
 
 .car{
     position:absolute;
     width:80px;
     height:45px;
     bottom:calc(27% + 6px);
-    left:0;
+    left:5%;
 }
 
 .body{
@@ -205,7 +228,7 @@ input[type="range"]{
     right:8px;
 }
 
-/* Arrows */
+/* ARROWS */
 
 .arrow{
     position:absolute;
@@ -230,8 +253,8 @@ input[type="range"]{
 }
 
 .acceleration{
-    background:#666;
-    color:#666;
+    background:#555;
+    color:#555;
 }
 
 .label{
@@ -245,10 +268,10 @@ input[type="range"]{
 }
 
 .accelerationLabel{
-    color:#666;
+    color:#555;
 }
 
-/* Data */
+/* DATA */
 
 .data{
     display:grid;
@@ -259,9 +282,9 @@ input[type="range"]{
 
 .metric{
     background:white;
-    border:1px solid #d8dde3;
+    border:1px solid #d9dee5;
     border-radius:10px;
-    padding:9px 4px;
+    padding:10px 5px;
     text-align:center;
 }
 
@@ -273,37 +296,77 @@ input[type="range"]{
 
 .metric strong{
     display:block;
-    margin-top:3px;
     font-size:18px;
+    margin-top:3px;
 }
 
-/* Buttons */
+/* GRAPH */
 
-.buttons{
+.graphCard{
+    padding:10px;
+}
+
+.graphTitle{
+    font-weight:bold;
+    margin-bottom:7px;
+}
+
+canvas{
+    width:100%;
+    height:250px;
+    display:block;
+    border:1px solid #ddd;
+    border-radius:9px;
+    background:#fff;
+}
+
+/* GRAPH SELECTOR */
+
+.graphButtons{
+    display:flex;
+    gap:7px;
+    margin-bottom:8px;
+}
+
+.graphButtons button{
+    flex:1;
+    padding:8px;
+    border:1px solid #ccd2d9;
+    background:white;
+    border-radius:8px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.graphButtons button.active{
+    background:#1976d2;
+    color:white;
+}
+
+/* MAIN BUTTONS */
+
+.mainButtons{
     display:grid;
     grid-template-columns:repeat(3,1fr);
     gap:7px;
 }
 
-button{
+.mainButtons button{
+    padding:10px;
     border:0;
     border-radius:8px;
-    padding:10px;
     background:#1976d2;
     color:white;
     font-weight:bold;
     cursor:pointer;
 }
 
-button:active{
-    transform:scale(.97);
-}
-
-.secondary{
+.mainButtons button:nth-child(2),
+.mainButtons button:nth-child(3){
     background:#555;
 }
 
-/* Mobile */
+/* MOBILE */
 
 @media(max-width:600px){
 
@@ -312,34 +375,42 @@ button:active{
     }
 
     .header h1{
-        font-size:24px;
+        font-size:23px;
     }
 
     .controls{
         grid-template-columns:1fr;
-        gap:8px;
+        gap:9px;
+    }
+
+    .equationButtons{
+        grid-template-columns:repeat(2,1fr);
     }
 
     .formula{
-        font-size:30px;
+        font-size:29px;
     }
 
     .scene{
-        height:220px;
+        height:215px;
     }
 
     .data{
         grid-template-columns:repeat(2,1fr);
     }
 
-    .metric:last-child{
-        grid-column:1/-1;
+    canvas{
+        height:220px;
     }
 
-    .buttons button{
-        font-size:13px;
-        padding:9px 4px;
+    .graphButtons{
+        flex-wrap:wrap;
     }
+
+    .graphButtons button{
+        min-width:30%;
+    }
+
 }
 
 </style>
@@ -349,8 +420,6 @@ button:active{
 <body>
 
 <div class="app">
-
-    <!-- HEADER -->
 
     <div class="header">
 
@@ -363,7 +432,7 @@ button:active{
     </div>
 
 
-    <!-- CONTROLS -->
+    <!-- INPUTS -->
 
     <div class="card controls">
 
@@ -430,51 +499,58 @@ button:active{
         <div class="control">
 
             <label>
-                Time — t (s)
+                Time — t (s):
+                <span id="timeText">0.00</span>
             </label>
 
             <input
                 id="timeRange"
                 type="range"
                 min="0"
-                max="60"
+                max="30"
                 step="0.01"
                 value="0"
-                style="width:100%"
             >
-
-            <div>
-                t =
-                <span id="timeSliderValue">
-                    0.00
-                </span>
-                s
-            </div>
 
         </div>
 
+    </div>
 
-        <div class="control">
 
-            <label>
-                Animation Speed
-            </label>
+    <!-- EQUATION BUTTONS -->
 
-            <input
-                id="speedRange"
-                type="range"
-                min="0.1"
-                max="5"
-                step="0.1"
-                value="1"
-                style="width:100%"
-            >
+    <div class="card">
 
-            <div>
-                <span id="speedValue">
-                    1×
-                </span>
-            </div>
+        <div class="equationButtons">
+
+            <button
+                class="active"
+                data-eq="1">
+
+                v = u + at
+
+            </button>
+
+            <button
+                data-eq="2">
+
+                s = ut + ½at²
+
+            </button>
+
+            <button
+                data-eq="3">
+
+                v² − u² = 2as
+
+            </button>
+
+            <button
+                data-eq="4">
+
+                s = ½(u+v)t
+
+            </button>
 
         </div>
 
@@ -485,8 +561,12 @@ button:active{
 
     <div class="card equation">
 
-        <div class="formula">
+        <div
+            class="formula"
+            id="formula">
+
             v = u + at
+
         </div>
 
         <div
@@ -500,14 +580,14 @@ button:active{
     </div>
 
 
-    <!-- MOTION SCENE -->
+    <!-- ANIMATION -->
 
-    <div class="scene" id="scene">
+    <div
+        class="scene"
+        id="scene">
 
         <div class="road"></div>
 
-
-        <!-- CAR -->
 
         <div
             class="car"
@@ -526,8 +606,6 @@ button:active{
         </div>
 
 
-        <!-- VELOCITY -->
-
         <div
             class="arrow velocity"
             id="velocityArrow">
@@ -541,8 +619,6 @@ button:active{
 
         </div>
 
-
-        <!-- ACCELERATION -->
 
         <div
             class="arrow acceleration"
@@ -560,21 +636,16 @@ button:active{
     </div>
 
 
-    <!-- LIVE DATA -->
+    <!-- LIVE VALUES -->
 
     <div class="data">
 
         <div class="metric">
 
-            <small>
-                Time
-            </small>
+            <small>Time</small>
 
             <strong>
-                <span id="tValue">
-                    0.00
-                </span>
-                s
+                <span id="tValue">0.00</span> s
             </strong>
 
         </div>
@@ -582,15 +653,10 @@ button:active{
 
         <div class="metric">
 
-            <small>
-                Velocity
-            </small>
+            <small>Velocity</small>
 
             <strong>
-                <span id="vValue">
-                    0.00
-                </span>
-                m/s
+                <span id="vValue">0.00</span> m/s
             </strong>
 
         </div>
@@ -598,15 +664,10 @@ button:active{
 
         <div class="metric">
 
-            <small>
-                Displacement
-            </small>
+            <small>Displacement</small>
 
             <strong>
-                <span id="sValue">
-                    0.00
-                </span>
-                m
+                <span id="sValue">0.00</span> m
             </strong>
 
         </div>
@@ -614,15 +675,10 @@ button:active{
 
         <div class="metric">
 
-            <small>
-                Acceleration
-            </small>
+            <small>Acceleration</small>
 
             <strong>
-                <span id="aValue">
-                    2.00
-                </span>
-                m/s²
+                <span id="aValue">2.00</span> m/s²
             </strong>
 
         </div>
@@ -630,28 +686,60 @@ button:active{
     </div>
 
 
+    <!-- GRAPH -->
+
+    <div class="card graphCard">
+
+        <div class="graphTitle">
+            Motion Graph
+        </div>
+
+        <div class="graphButtons">
+
+            <button
+                class="active"
+                data-graph="position">
+
+                Position–Time
+
+            </button>
+
+            <button
+                data-graph="velocity">
+
+                Velocity–Time
+
+            </button>
+
+            <button
+                data-graph="acceleration">
+
+                Acceleration–Time
+
+            </button>
+
+        </div>
+
+
+        <canvas id="graph"></canvas>
+
+    </div>
+
+
     <!-- BUTTONS -->
 
-    <div class="buttons">
+    <div class="mainButtons">
 
         <button id="start">
             ▶ Start
         </button>
 
-        <button
-            id="pause"
-            class="secondary">
-
+        <button id="pause">
             ⏸ Pause
-
         </button>
 
-        <button
-            id="reset"
-            class="secondary">
-
+        <button id="reset">
             ↻ Reset
-
         </button>
 
     </div>
@@ -661,49 +749,32 @@ button:active{
 
 <script>
 
-/* =====================================================
+/* ==========================================
    VARIABLES
-===================================================== */
+========================================== */
 
 let u = 0;
 let a = 2;
 let t = 0;
 
-let animationSpeed = 1;
-
 let running = false;
-let animationID;
 
+let animationID;
 let lastTime;
 
+let selectedEquation = 1;
+let selectedGraph = "position";
 
-/* =====================================================
+
+/* ==========================================
    ELEMENTS
-===================================================== */
-
-const uRange =
-    document.getElementById("uRange");
-
-const uNumber =
-    document.getElementById("uNumber");
-
-const aRange =
-    document.getElementById("aRange");
-
-const aNumber =
-    document.getElementById("aNumber");
-
-const timeRange =
-    document.getElementById("timeRange");
-
-const speedRange =
-    document.getElementById("speedRange");
-
-const car =
-    document.getElementById("car");
+========================================== */
 
 const scene =
     document.getElementById("scene");
+
+const car =
+    document.getElementById("car");
 
 const velocityArrow =
     document.getElementById("velocityArrow");
@@ -717,132 +788,112 @@ const velocityLabel =
 const accelerationLabel =
     document.getElementById("accelerationLabel");
 
+const canvas =
+    document.getElementById("graph");
 
-/* =====================================================
+const ctx =
+    canvas.getContext("2d");
+
+
+/* ==========================================
    PHYSICS
-===================================================== */
+========================================== */
 
-function calculate(){
+function physics(time){
 
-    /*
-        First equation
+    const velocity =
+        u + a * time;
 
-        v = u + at
-    */
-
-    const v =
-        u + a * t;
-
-
-    /*
-        Second equation
-
-        s = ut + 1/2 at²
-    */
-
-    const s =
-        u * t +
-        0.5 * a * t * t;
-
+    const displacement =
+        u * time +
+        0.5 * a * time * time;
 
     return {
-        v:v,
-        s:s
+        velocity,
+        displacement
     };
 
 }
 
 
-/* =====================================================
-   U INPUT
-===================================================== */
+/* ==========================================
+   INPUT U
+========================================== */
 
 function setU(value){
 
     u =
         parseFloat(value) || 0;
 
-    uRange.value =
-        u;
-
-    uNumber.value =
-        u;
+    document.getElementById("uRange").value = u;
+    document.getElementById("uNumber").value = u;
 
     update();
 
 }
 
 
-uRange.addEventListener(
+document
+.getElementById("uRange")
+.addEventListener(
     "input",
-    function(){
-
-        setU(this.value);
-
-    }
+    e => setU(e.target.value)
 );
 
 
-uNumber.addEventListener(
+document
+.getElementById("uNumber")
+.addEventListener(
     "input",
-    function(){
-
-        setU(this.value);
-
-    }
+    e => setU(e.target.value)
 );
 
 
-/* =====================================================
-   A INPUT
-===================================================== */
+/* ==========================================
+   INPUT A
+========================================== */
 
 function setA(value){
 
     a =
         parseFloat(value) || 0;
 
-    aRange.value =
-        a;
-
-    aNumber.value =
-        a;
+    document.getElementById("aRange").value = a;
+    document.getElementById("aNumber").value = a;
 
     update();
 
 }
 
 
-aRange.addEventListener(
+document
+.getElementById("aRange")
+.addEventListener(
     "input",
-    function(){
-
-        setA(this.value);
-
-    }
+    e => setA(e.target.value)
 );
 
 
-aNumber.addEventListener(
+document
+.getElementById("aNumber")
+.addEventListener(
     "input",
-    function(){
-
-        setA(this.value);
-
-    }
+    e => setA(e.target.value)
 );
 
 
-/* =====================================================
-   TIME SLIDER
-===================================================== */
+/* ==========================================
+   TIME
+========================================== */
 
-timeRange.addEventListener(
+document
+.getElementById("timeRange")
+.addEventListener(
     "input",
-    function(){
+    e => {
 
         t =
-            parseFloat(this.value);
+            parseFloat(e.target.value);
 
         running = false;
 
@@ -852,99 +903,206 @@ timeRange.addEventListener(
 );
 
 
-/* =====================================================
-   SPEED
-===================================================== */
+/* ==========================================
+   EQUATION SELECTOR
+========================================== */
 
-speedRange.addEventListener(
-    "input",
-    function(){
+document
+.querySelectorAll(".equationButtons button")
+.forEach(button => {
 
-        animationSpeed =
-            parseFloat(this.value);
+    button.addEventListener(
+        "click",
+        function(){
 
-        document
-        .getElementById("speedValue")
-        .textContent =
-            animationSpeed.toFixed(1) + "×";
+            document
+            .querySelectorAll(".equationButtons button")
+            .forEach(b =>
+                b.classList.remove("active")
+            );
+
+            this.classList.add("active");
+
+            selectedEquation =
+                Number(this.dataset.eq);
+
+            updateEquation();
+
+        }
+    );
+
+});
+
+
+/* ==========================================
+   GRAPH SELECTOR
+========================================== */
+
+document
+.querySelectorAll(".graphButtons button")
+.forEach(button => {
+
+    button.addEventListener(
+        "click",
+        function(){
+
+            document
+            .querySelectorAll(".graphButtons button")
+            .forEach(b =>
+                b.classList.remove("active")
+            );
+
+            this.classList.add("active");
+
+            selectedGraph =
+                this.dataset.graph;
+
+            drawGraph();
+
+        }
+    );
+
+});
+
+
+/* ==========================================
+   EQUATION DISPLAY
+========================================== */
+
+function updateEquation(){
+
+    const p =
+        physics(t);
+
+    const v =
+        p.velocity;
+
+    const s =
+        p.displacement;
+
+
+    const formula =
+        document.getElementById("formula");
+
+    const calculation =
+        document.getElementById("calculation");
+
+
+    if(selectedEquation === 1){
+
+        formula.textContent =
+            "v = u + at";
+
+        calculation.textContent =
+            `v = ${u.toFixed(2)}
+            + (${a.toFixed(2)} × ${t.toFixed(2)})
+            = ${v.toFixed(2)} m/s`;
 
     }
-);
 
 
-/* =====================================================
-   UPDATE
-===================================================== */
+    if(selectedEquation === 2){
+
+        formula.textContent =
+            "s = ut + ½at²";
+
+        calculation.textContent =
+            `s = (${u.toFixed(2)} × ${t.toFixed(2)})
+            + ½(${a.toFixed(2)})(${t.toFixed(2)})²
+            = ${s.toFixed(2)} m`;
+
+    }
+
+
+    if(selectedEquation === 3){
+
+        formula.textContent =
+            "v² − u² = 2as";
+
+        calculation.textContent =
+            `${v.toFixed(2)}² − ${u.toFixed(2)}²
+            = 2 × ${a.toFixed(2)} × ${s.toFixed(2)}`;
+
+    }
+
+
+    if(selectedEquation === 4){
+
+        formula.textContent =
+            "s = ½(u + v)t";
+
+        calculation.textContent =
+            `s = ½(${u.toFixed(2)} + ${v.toFixed(2)})
+            × ${t.toFixed(2)}
+            = ${s.toFixed(2)} m`;
+
+    }
+
+}
+
+
+/* ==========================================
+   UPDATE VALUES
+========================================== */
 
 function update(){
 
-    const result =
-        calculate();
+    const p =
+        physics(t);
 
     const v =
-        result.v;
+        p.velocity;
 
     const s =
-        result.s;
+        p.displacement;
 
 
-    /* VALUES */
-
-    document
-    .getElementById("tValue")
-    .textContent =
+    document.getElementById("tValue")
+        .textContent =
         t.toFixed(2);
 
 
-    document
-    .getElementById("vValue")
-    .textContent =
+    document.getElementById("vValue")
+        .textContent =
         v.toFixed(2);
 
 
-    document
-    .getElementById("sValue")
-    .textContent =
+    document.getElementById("sValue")
+        .textContent =
         s.toFixed(2);
 
 
-    document
-    .getElementById("aValue")
-    .textContent =
+    document.getElementById("aValue")
+        .textContent =
         a.toFixed(2);
 
 
-    document
-    .getElementById("timeSliderValue")
-    .textContent =
+    document.getElementById("timeText")
+        .textContent =
         t.toFixed(2);
 
 
-    /* EQUATION */
-
-    document
-    .getElementById("calculation")
-    .textContent =
-
-        `v = ${u.toFixed(2)}
-        + (${a.toFixed(2)} × ${t.toFixed(2)})
-        = ${v.toFixed(2)} m/s`;
+    document.getElementById("timeRange")
+        .value =
+        t;
 
 
-    /*
-        =================================================
-        IMPORTANT PART
+    updateEquation();
 
-        Car की actual physics position को screen
-        position से अलग रखा गया है।
+    updateCar(v,s);
 
-        इसलिए car screen के end पर रुकती नहीं है।
-        यह लगातार loop करती है।
-        =================================================
-    */
+    drawGraph();
+
+}
 
 
-    const sceneWidth =
+/* ==========================================
+   CAR ANIMATION
+========================================== */
+
+function updateCar(v,s){
+
+    const width =
         scene.clientWidth;
 
     const carWidth =
@@ -952,69 +1110,44 @@ function update(){
 
 
     /*
-        displacement को visual distance में
-        convert करना
+       Physics displacement को
+       visual distance में बदलना
     */
-
-    const visualDistance =
-        s * 5;
-
-
-    /*
-        लगातार loop
-
-        % operator की मदद से position
-        वापस शुरुआत में आ जाती है।
-    */
-
-    const available =
-        sceneWidth + carWidth + 20;
-
 
     let x =
-        ((visualDistance % available)
-        + available)
-        % available;
+        (s * 5) %
+        (width + carWidth);
 
 
-    x =
-        x - carWidth;
+    if(x < 0)
+        x += width + carWidth;
 
 
-    /*
-        अगर बहुत शुरुआत में है
-        तो थोड़ा अंदर रखें
-    */
+    x -= carWidth;
 
-    if(x < 0){
 
-        x =
-            sceneWidth * 0.03;
-
-    }
+    if(x < 0)
+        x = 5;
 
 
     car.style.left =
         x + "px";
 
 
-    /* =================================================
-       VELOCITY ARROW
-    ================================================= */
+    /* VELOCITY ARROW */
 
-    const velocitySize =
+    const vSize =
         Math.min(
             160,
-            45 + Math.abs(v) * 7
+            40 + Math.abs(v) * 7
         );
 
 
     velocityArrow.style.left =
         (x + 70) + "px";
 
-
     velocityArrow.style.width =
-        velocitySize + "px";
+        vSize + "px";
 
 
     velocityLabel.style.left =
@@ -1041,11 +1174,9 @@ function update(){
     }
 
 
-    /* =================================================
-       ACCELERATION ARROW
-    ================================================= */
+    /* ACCELERATION ARROW */
 
-    const accelerationSize =
+    const aSize =
         Math.min(
             120,
             40 + Math.abs(a) * 7
@@ -1055,9 +1186,8 @@ function update(){
     accelerationArrow.style.left =
         (x + 70) + "px";
 
-
     accelerationArrow.style.width =
-        accelerationSize + "px";
+        aSize + "px";
 
 
     accelerationLabel.style.left =
@@ -1086,71 +1216,473 @@ function update(){
 }
 
 
-/* =====================================================
-   START ANIMATION
-===================================================== */
+/* ==========================================
+   GRAPH CANVAS
+========================================== */
+
+function resizeCanvas(){
+
+    const rect =
+        canvas.getBoundingClientRect();
+
+    const ratio =
+        window.devicePixelRatio || 1;
+
+    canvas.width =
+        rect.width * ratio;
+
+    canvas.height =
+        rect.height * ratio;
+
+    ctx.setTransform(
+        ratio,
+        0,
+        0,
+        ratio,
+        0,
+        0
+    );
+
+    drawGraph();
+
+}
+
+
+window.addEventListener(
+    "resize",
+    resizeCanvas
+);
+
+
+/* ==========================================
+   DRAW GRAPH
+========================================== */
+
+function drawGraph(){
+
+    const width =
+        canvas.clientWidth;
+
+    const height =
+        canvas.clientHeight;
+
+
+    ctx.clearRect(
+        0,
+        0,
+        width,
+        height
+    );
+
+
+    /* MARGINS */
+
+    const left =
+        48;
+
+    const right =
+        15;
+
+    const top =
+        20;
+
+    const bottom =
+        35;
+
+
+    const graphWidth =
+        width - left - right;
+
+    const graphHeight =
+        height - top - bottom;
+
+
+    /* BACKGROUND */
+
+    ctx.fillStyle =
+        "#ffffff";
+
+    ctx.fillRect(
+        0,
+        0,
+        width,
+        height
+    );
+
+
+    /* GRID */
+
+    ctx.strokeStyle =
+        "#e4e7eb";
+
+    ctx.lineWidth =
+        1;
+
+
+    for(let i=0;i<=6;i++){
+
+        const x =
+            left +
+            i * graphWidth / 6;
+
+        ctx.beginPath();
+
+        ctx.moveTo(x,top);
+        ctx.lineTo(x,height-bottom);
+
+        ctx.stroke();
+
+    }
+
+
+    for(let i=0;i<=5;i++){
+
+        const y =
+            top +
+            i * graphHeight / 5;
+
+        ctx.beginPath();
+
+        ctx.moveTo(left,y);
+        ctx.lineTo(width-right,y);
+
+        ctx.stroke();
+
+    }
+
+
+    /* AXIS */
+
+    ctx.strokeStyle =
+        "#333";
+
+    ctx.lineWidth =
+        1.5;
+
+
+    ctx.beginPath();
+
+    ctx.moveTo(
+        left,
+        top
+    );
+
+    ctx.lineTo(
+        left,
+        height-bottom
+    );
+
+    ctx.lineTo(
+        width-right,
+        height-bottom
+    );
+
+    ctx.stroke();
+
+
+    /* GRAPH LIMITS */
+
+    const maxTime =
+        Math.max(
+            10,
+            Math.ceil(t / 5) * 5
+        );
+
+
+    let maxValue =
+        1;
+
+
+    for(let i=0;i<=100;i++){
+
+        const time =
+            maxTime * i / 100;
+
+        const p =
+            physics(time);
+
+
+        let value;
+
+
+        if(selectedGraph === "position")
+            value = p.displacement;
+
+        if(selectedGraph === "velocity")
+            value = p.velocity;
+
+        if(selectedGraph === "acceleration")
+            value = a;
+
+
+        maxValue =
+            Math.max(
+                maxValue,
+                Math.abs(value)
+            );
+
+    }
+
+
+    maxValue *= 1.15;
+
+
+    /* ZERO LINE */
+
+    const zeroY =
+        top +
+        graphHeight / 2;
+
+
+    ctx.strokeStyle =
+        "#999";
+
+    ctx.setLineDash([4,4]);
+
+    ctx.beginPath();
+
+    ctx.moveTo(
+        left,
+        zeroY
+    );
+
+    ctx.lineTo(
+        width-right,
+        zeroY
+    );
+
+    ctx.stroke();
+
+    ctx.setLineDash([]);
+
+
+    /* GRAPH LINE */
+
+    ctx.strokeStyle =
+        "#1976d2";
+
+    ctx.lineWidth =
+        3;
+
+    ctx.beginPath();
+
+
+    for(let i=0;i<=200;i++){
+
+        const time =
+            maxTime * i / 200;
+
+        const p =
+            physics(time);
+
+
+        let value;
+
+
+        if(selectedGraph === "position")
+            value = p.displacement;
+
+        if(selectedGraph === "velocity")
+            value = p.velocity;
+
+        if(selectedGraph === "acceleration")
+            value = a;
+
+
+        const x =
+            left +
+            time / maxTime *
+            graphWidth;
+
+
+        const y =
+            zeroY -
+            value / maxValue *
+            (graphHeight / 2);
+
+
+        if(i === 0)
+            ctx.moveTo(x,y);
+        else
+            ctx.lineTo(x,y);
+
+    }
+
+
+    ctx.stroke();
+
+
+    /* CURRENT TIME LINE */
+
+    const currentX =
+        left +
+        Math.min(
+            t / maxTime,
+            1
+        ) *
+        graphWidth;
+
+
+    ctx.strokeStyle =
+        "#555";
+
+    ctx.lineWidth =
+        1.5;
+
+    ctx.setLineDash([5,5]);
+
+    ctx.beginPath();
+
+    ctx.moveTo(
+        currentX,
+        top
+    );
+
+    ctx.lineTo(
+        currentX,
+        height-bottom
+    );
+
+    ctx.stroke();
+
+    ctx.setLineDash([]);
+
+
+    /* LABELS */
+
+    ctx.fillStyle =
+        "#333";
+
+    ctx.font =
+        "12px Arial";
+
+
+    ctx.fillText(
+        "0",
+        left-20,
+        zeroY+4
+    );
+
+
+    ctx.fillText(
+        maxTime.toFixed(0),
+        width-right-12,
+        height-12
+    );
+
+
+    let yLabel;
+
+
+    if(selectedGraph === "position")
+        yLabel = "s (m)";
+
+    if(selectedGraph === "velocity")
+        yLabel = "v (m/s)";
+
+    if(selectedGraph === "acceleration")
+        yLabel = "a (m/s²)";
+
+
+    ctx.fillText(
+        yLabel,
+        8,
+        15
+    );
+
+
+    ctx.fillText(
+        "t (s)",
+        width-35,
+        height-12
+    );
+
+
+    /* TITLE */
+
+    let title;
+
+
+    if(selectedGraph === "position")
+        title = "Position–Time";
+
+    if(selectedGraph === "velocity")
+        title = "Velocity–Time";
+
+    if(selectedGraph === "acceleration")
+        title = "Acceleration–Time";
+
+
+    ctx.font =
+        "bold 13px Arial";
+
+    ctx.fillText(
+        title,
+        left+8,
+        top+13
+    );
+
+}
+
+
+/* ==========================================
+   START
+========================================== */
 
 document
 .getElementById("start")
 .addEventListener(
     "click",
-    startAnimation
-);
+    function(){
 
-
-function startAnimation(){
-
-    if(running)
-        return;
-
-
-    running =
-        true;
-
-
-    lastTime =
-        performance.now();
-
-
-    function animate(currentTime){
-
-        if(!running)
+        if(running)
             return;
 
 
-        const delta =
-            (currentTime - lastTime)
-            / 1000;
-
+        running = true;
 
         lastTime =
-            currentTime;
+            performance.now();
 
 
-        /*
-            Time continuously increases
-        */
+        function animate(now){
 
-        t +=
-            delta *
-            animationSpeed;
+            if(!running)
+                return;
 
 
-        /*
-            Time 60 sec पर वापस 0
-            ताकि simulation चलता रहे।
+            const delta =
+                (now-lastTime)/1000;
 
-            यह केवल animation को loop करता है।
-        */
 
-        if(t >= 60){
+            lastTime =
+                now;
 
-            t = 0;
+
+            /*
+              Normal fixed animation speed.
+              No speed button required.
+            */
+
+            t += delta;
+
+
+            if(t >= 30){
+
+                t = 0;
+
+            }
+
+
+            update();
+
+
+            animationID =
+                requestAnimationFrame(
+                    animate
+                );
 
         }
-
-
-        update();
 
 
         animationID =
@@ -1159,19 +1691,12 @@ function startAnimation(){
             );
 
     }
+);
 
 
-    animationID =
-        requestAnimationFrame(
-            animate
-        );
-
-}
-
-
-/* =====================================================
+/* ==========================================
    PAUSE
-===================================================== */
+========================================== */
 
 document
 .getElementById("pause")
@@ -1179,8 +1704,7 @@ document
     "click",
     function(){
 
-        running =
-            false;
+        running = false;
 
         cancelAnimationFrame(
             animationID
@@ -1190,9 +1714,9 @@ document
 );
 
 
-/* =====================================================
+/* ==========================================
    RESET
-===================================================== */
+========================================== */
 
 document
 .getElementById("reset")
@@ -1200,16 +1724,13 @@ document
     "click",
     function(){
 
-        running =
-            false;
+        running = false;
 
         cancelAnimationFrame(
             animationID
         );
 
-
         t = 0;
-
 
         update();
 
@@ -1217,19 +1738,14 @@ document
 );
 
 
-/* =====================================================
-   RESIZE
-===================================================== */
+/* ==========================================
+   INITIALIZE
+========================================== */
 
-window.addEventListener(
-    "resize",
-    update
+setTimeout(
+    resizeCanvas,
+    100
 );
-
-
-/* =====================================================
-   INITIAL
-===================================================== */
 
 update();
 
