@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Physics Motion Lab</title>
+
+<style>
+
+/* =====================================================
+   BASIC
+===================================================== */
+
+*{
+    box-sizing:border-box;
+}
+
+html,body{
+    margin:0;
+    padding:0;
+    width:100%;
+    min-height:100%;
+    font-family:Arial,Helvetica,sans-serif;
+    background:#eef2f6;
+    color:#111;
+}
+
+body{
+    overflow-x:hidden;
+}
+
+button,
+input{
+    font:inherit;
+}
+
+.app{
+    width:100%;
+    max-width:1400px;
+    margin:auto;
+    padding:10px;
+}
+
+
+/* =====================================================
+   HEADER
+===================================================== */
+
+.header{
+    text-align:center;
+    padding:8px 5px 12px;
+}
+
+.header h1{
+    margin:0;
+    font-size:clamp(24px,5vw,38px);
+}
+
+.header p{
+    margin:5px 0 0;
+    color:#666;
+    font-size:14px;
+}
+
+
+/* =====================================================
+   MAIN LAYOUT
+===================================================== */
+
+.main{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+}
+
+
+/* =====================================================
+   COMMON PANEL
+===================================================== */
+
+.panel,
+.equationArea,
+.scene,
+.data,
+.graph,
+.equations,
+.explanation,
+.tableBox{
+    background:white;
+    border:1px solid #d7dce2;
+    border-radius:12px;
+}
+
+
+/* =====================================================
+   CONTROLS
+===================================================== */
+
+.panel{
+    padding:12px;
+}
+
+.panel h2{
+    margin:0 0 12px;
+    font-size:19px;
+}
+
+.controlsGrid{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:10px;
+}
+
+.control{
+    padding:8px 0;
+}
+
+.control label{
+    display:block;
+    font-weight:bold;
+    font-size:14px;
+    margin-bottom:6px;
+}
+
+.row{
+    display:flex;
+    align-items:center;
+    gap:8px;
+}
+
+.range{
+    flex:1;
+    min-width:0;
+}
+
+.number{
+    width:82px;
+    min-width:82px;
+    padding:8px;
+    border:1px solid #bbb;
+    border-radius:7px;
+    background:white;
+}
+
+input[type="range"]{
+    width:100%;
+    accent-color:#1976d2;
+}
+
+.small{
+    margin-top:4px;
+    color:#777;
+    font-size:11px;
+}
+
+
+/* =====================================================
+   BUTTONS
+===================================================== */
+
+.buttons{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:6px;
+    margin-top:8px;
+}
+
+.buttons button,
+.timeButtons button{
+    width:100%;
+}
+
+button{
+    border:0;
+    border-radius:8px;
+    padding:10px 8px;
+    background:#1976d2;
+    color:white;
+    cursor:pointer;
+    font-size:14px;
+    font-weight:bold;
+}
+
+button:active{
+    transform:scale(.97);
+}
+
+.secondary{
+    background:#555;
+}
+
+.timeButtons{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:6px;
+    margin-top:6px;
+}
+
+
+/* =====================================================
+   SIMULATION
+===================================================== */
+
+.simulation{
+    width:100%;
+    min-width:0;
+}
+
+
+/* =====================================================
+   EQUATION
+===================================================== */
+
+.equationArea{
+    text-align:center;
+    padding:12px 8px;
+    margin-bottom:10px;
+}
+
+.mainEquation{
+    font-size:clamp(30px,9vw,48px);
+    font-weight:bold;
+}
+
+.calculation{
+    margin-top:6px;
+    font-size:clamp(13px,4vw,18px);
+    color:#555;
+    word-break:break-word;
+}
+
+
+/* =====================================================
+   SCENE
+===================================================== */
+
+.scene{
+    height:260px;
+    position:relative;
+    overflow:hidden;
+}
+
+
+/* =====================================================
+   ROAD
+===================================================== */
+
+.road{
+    position:absolute;
+    left:3%;
+    right:3%;
+    bottom:27%;
+    height:7px;
+    background:#333;
+}
+
+.road::after{
+    content:"";
+    position:absolute;
+    left:0;
+    right:0;
+    top:20px;
+    height:3px;
+
+    background:repeating-linear-gradient(
+        to right,
+        #999 0px,
+        #999 35px,
+        transparent 35px,
+        transparent 65px
+    );
+}
+
+
+/* =====================================================
+   CAR
+===================================================== */
+
+.car{
+    position:absolute;
+    width:90px;
+    height:50px;
+    left:5%;
+    bottom:calc(27% + 7px);
+    transition:none;
+}
+
+.body{
+    position:absolute;
+    width:90px;
+    height:32px;
+    bottom:5px;
+    background:#1976d2;
+    border-radius:11px 18px 8px 8px;
+}
+
+.roof{
+    position:absolute;
+    width:50px;
+    height:23px;
+    left:20px;
+    background:#1976d2;
+    border-radius:16px 16px 0 0;
+}
+
+.window{
+    position:absolute;
+    width:18px;
+    height:13px;
+    top:5px;
+    background:#dff3ff;
+    border-radius:3px;
+}
+
+.w1{
+    left:27px;
+}
+
+.w2{
+    left:49px;
+}
+
+.wheel{
+    position:absolute;
+    width:20px;
+    height:20px;
+    bottom:0;
+    background:#111;
+    border-radius:50%;
+}
+
+.wheel1{
+    left:9px;
+}
+
+.wheel2{
+    right:9px;
+}
+
+
+/* =====================================================
+   VECTORS
+===================================================== */
+
+.vector{
+    position:absolute;
+    height:4px;
+    left:95px;
+    transform-origin:left center;
+}
+
+.vector::after{
+    content:"";
+    position:absolute;
+    right:-2px;
+    top:-6px;
+    border-left:14px solid currentColor;
+    border-top:8px solid transparent;
+    border-bottom:8px solid transparent;
+}
+
+.velocity{
+    bottom:calc(27% + 82px);
+    background:#1976d2;
+    color:#1976d2;
+}
+
+.acceleration{
+    bottom:calc(27% + 112px);
+    background:#e53935;
+    color:#e53935;
+}
+
+.vectorLabel{
+    position:absolute;
+    font-size:13px;
+    font-weight:bold;
+}
+
+.velocityLabel{
+    color:#1976d2;
+    bottom:calc(27% + 96px);
+    left:95px;
+}
+
+.accelerationLabel{
+    color:#e53935;
+    bottom:calc(27% + 126px);
+    left:95px;
+}
+
+
+/* =====================================================
+   DISPLACEMENT
+===================================================== */
+
+.distanceLine{
+    position:absolute;
+    left:5%;
+    bottom:8%;
+    height:3px;
+    background:#111;
+}
+
+.distanceLabel{
+    position:absolute;
+    left:5%;
+    bottom:10%;
+    font-size:12px;
+    font-weight:bold;
+}
+
+
+/* =====================================================
+   LIVE DATA
+===================================================== */
+
+.dataGrid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:7px;
+    margin-top:10px;
+}
+
+.data{
+    padding:9px 5px;
+    text-align:center;
+}
+
+.data:last-child{
+    grid-column:1/-1;
+}
+
+.dataTitle{
+    color:#666;
+    font-size:11px;
+}
+
+.dataValue{
+    margin-top:3px;
+    font-size:19px;
+    font-weight:bold;
+}
+
+
+/* =====================================================
+   GRAPHS
+===================================================== */
+
+.graphGrid{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:8px;
+    margin-top:10px;
+}
+
+.graph{
+    padding:6px;
+}
+
+.graphTitle{
+    text-align:center;
+    font-size:14px;
+    font-weight:bold;
+}
+
+canvas{
+    display:block;
+    width:100%;
+    height:145px;
+}
+
+
+/* =====================================================
+   INFORMATION
+===================================================== */
+
+.infoGrid{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:8px;
+    margin-top:10px;
+}
+
+.equations,
+.explanation{
+    padding:12px;
+}
+
+.equations h3,
+.explanation h3,
+.tableBox h3{
+    margin:0 0 8px;
+    font-size:17px;
+}
+
+.eq{
+    font-size:22px;
+    margin:7px 0;
+}
+
+.eq.active{
+    font-weight:bold;
+}
+
+.explanationText{
+    line-height:1.5;
+    font-size:14px;
+}
+
+
+/* =====================================================
+   TABLE
+===================================================== */
+
+.tableBox{
+    margin-top:10px;
+    padding:10px;
+    overflow-x:auto;
+}
+
+table{
+    width:100%;
+    min-width:480px;
+    border-collapse:collapse;
+    font-size:12px;
+}
+
+th,
+td{
+    border:1px solid #ddd;
+    padding:6px;
+    text-align:center;
+}
+
+th{
+    background:#f0f3f6;
+}
+
+
+/* =====================================================
+   TABLET
+===================================================== */
+
+@media(min-width:600px){
+
+    .app{
+        padding:15px;
+    }
+
+    .controlsGrid{
+        grid-template-columns:repeat(2,1fr);
+        gap:15px;
+    }
+
+    .dataGrid{
+        grid-template-columns:repeat(5,1fr);
+    }
+
+    .data:last-child{
+        grid-column:auto;
+    }
+
+    .graphGrid{
+        grid-template-columns:repeat(3,1fr);
+    }
+
+    .infoGrid{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .scene{
+        height:300px;
+    }
+
+}
+
+
+/* =====================================================
+   DESKTOP
+===================================================== */
+
+@media(min-width:1000px){
+
+    .main{
+        display:grid;
+        grid-template-columns:260px 1fr;
+        align-items:start;
+    }
+
+    .panel{
+        position:sticky;
+        top:10px;
+    }
+
+    .controlsGrid{
+        grid-template-columns:1fr;
+    }
+
+}
+
+
+/* =====================================================
+   VERY SMALL PHONES
+===================================================== */
+
+@media(max-width:360px){
+
+    .app{
+        padding:6px;
+    }
+
+    .scene{
+        height:220px;
+    }
+
+    .buttons button{
+        font-size:12px;
+        padding:9px 4px;
+    }
+
+    .mainEquation{
+        font-size:29px;
+    }
+
+    .dataValue{
+        font-size:17px;
+    }
+
+    .car{
+        transform:scale(.85);
+        transform-origin:left bottom;
+    }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+<div class="app">
+
+
+    <!-- HEADER -->
+
+    <div class="header">
+
+        <h1>Physics Motion Lab</h1>
+
+        <p>
+            Equations of Motion — Interactive Simulation
+        </p>
+
+    </div>
+
+
+    <div class="main">
+
+
+        <!-- =================================================
+             CONTROL PANEL
+        ================================================= -->
+
+        <div class="panel">
+
+            <h2>⚙ Motion Controls</h2>
+
+
+            <div class="controlsGrid">
+
+
+                <!-- INITIAL VELOCITY -->
+
+                <div class="control">
+
+                    <label>
+                        Initial Velocity — u
+                    </label>
+
+                    <div class="row">
+
+                        <input
+                            id="uRange"
+                            class="range"
+                            type="range"
+                            min="-20"
+                            max="20"
+                            step="0.1"
+                            value="0"
+                        >
+
+                        <input
+                            id="uNumber"
+                            class="number"
+                            type="number"
+                            value="0"
+                            step="0.1"
+                        >
+
+                    </div>
+
+                    <div class="small">
+                        −20 to +20 m/s
+                    </div>
+
+                </div>
+
+
+                <!-- ACCELERATION -->
+
+                <div class="control">
+
+                    <label>
+                        Acceleration — a
+                    </label>
+
+                    <div class="row">
+
+                        <input
+                            id="aRange"
+                            class="range"
+                            type="range"
+                            min="-10"
+                            max="10"
+                            step="0.1"
+                            value="2"
+                        >
+
+                        <input
+                            id="aNumber"
+                            class="number"
+                            type="number"
+                            value="2"
+                            step="0.1"
+                        >
+
+                    </div>
+
+                    <div class="small">
+                        −10 to +10 m/s²
+                    </div>
+
+                </div>
+
+
+                <!-- TIME -->
+
+                <div class="control">
+
+                    <label>
+                        Simulation Time — t
+                    </label>
+
+                    <input
+                        id="timeRange"
+                        type="range"
+                        min="0"
+                        max="20"
+                        step="0.01"
+                        value="0"
+                    >
+
+                    <div>
+                        t =
+                        <span id="timeSliderValue">
+                            0
+                        </span>
+                        s
+                    </div>
+
+                </div>
+
+
+                <!-- SPEED -->
+
+                <div class="control">
+
+                    <label>
+                        Animation Speed
+                    </label>
+
+                    <input
+                        id="speedRange"
+                        type="range"
+                        min="0.1"
+                        max="5"
+                        step="0.1"
+                        value="1"
+                    >
+
+                    <div>
+                        <span id="speedValue">
+                            1×
+                        </span>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- MAIN BUTTONS -->
+
+            <div class="buttons">
+
+                <button id="start">
+                    ▶ Start
+                </button>
+
+                <button id="pause">
+                    ⏸ Pause
+                </button>
+
+                <button id="reset">
+                    ↻ Reset
+                </button>
+
+            </div>
+
+
+            <!-- TIME BUTTONS -->
+
+            <div class="timeButtons">
+
+                <button
+                    class="secondary"
+                    id="minusTime">
+                    −1 s
+                </button>
+
+                <button
+                    class="secondary"
+                    id="plusTime">
+                    +1 s
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             SIMULATION
+        ================================================= -->
+
+        <div class="simulation">
+
+
+            <!-- EQUATION -->
+
+            <div class="equationArea">
+
+                <div class="mainEquation">
+                    v = u + at
+                </div>
+
+                <div
+                    class="calculation"
+                    id="calculation">
+
+                    v = 0 + (2 × 0) = 0 m/s
+
+                </div>
+
+            </div>
+
+
+            <!-- SCENE -->
+
+            <div class="scene">
+
+                <div class="road"></div>
+
+
+                <!-- CAR -->
+
+                <div
+                    class="car"
+                    id="car">
+
+                    <div class="roof"></div>
+
+                    <div class="window w1"></div>
+                    <div class="window w2"></div>
+
+                    <div class="body"></div>
+
+                    <div class="wheel wheel1"></div>
+                    <div class="wheel wheel2"></div>
+
+                </div>
+
+
+                <!-- VELOCITY -->
+
+                <div
+                    class="vector velocity"
+                    id="velocityVector">
+                </div>
+
+                <div
+                    class="vectorLabel velocityLabel"
+                    id="velocityLabel">
+
+                    v →
+
+                </div>
+
+
+                <!-- ACCELERATION -->
+
+                <div
+                    class="vector acceleration"
+                    id="accelerationVector">
+                </div>
+
+                <div
+                    class="vectorLabel accelerationLabel"
+                    id="accelerationLabel">
+
+                    a →
+
+                </div>
+
+
+                <!-- DISPLACEMENT -->
+
+                <div
+                    class="distanceLine"
+                    id="distanceLine">
+                </div>
+
+                <div class="distanceLabel">
+                    Displacement — s
+                </div>
+
+            </div>
+
+
+            <!-- LIVE VALUES -->
+
+            <div class="dataGrid">
+
+
+                <div class="data">
+
+                    <div class="dataTitle">
+                        Initial Velocity
+                    </div>
+
+                    <div class="dataValue">
+
+                        <span id="uValue">
+                            0
+                        </span>
+                        m/s
+
+                    </div>
+
+                </div>
+
+
+                <div class="data">
+
+                    <div class="dataTitle">
+                        Acceleration
+                    </div>
+
+                    <div class="dataValue">
+
+                        <span id="aValue">
+                            2
+                        </span>
+                        m/s²
+
+                    </div>
+
+                </div>
+
+
+                <div class="data">
+
+                    <div class="dataTitle">
+                        Time
+                    </div>
+
+                    <div class="dataValue">
+
+                        <span id="tValue">
+                            0
+                        </span>
+                        s
+
+                    </div>
+
+                </div>
+
+
+                <div class="data">
+
+                    <div class="dataTitle">
+                        Velocity
+                    </div>
+
+                    <div class="dataValue">
+
+                        <span id="vValue">
+                            0
+                        </span>
+                        m/s
+
+                    </div>
+
+                </div>
+
+
+                <div class="data">
+
+                    <div class="dataTitle">
+                        Displacement
+                    </div>
+
+                    <div class="dataValue">
+
+                        <span id="sValue">
+                            0
+                        </span>
+                        m
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- GRAPHS -->
+
+            <div class="graphGrid">
+
+
+                <div class="graph">
+
+                    <div class="graphTitle">
+                        Position – Time
+                    </div>
+
+                    <canvas
+                        id="positionGraph">
+                    </canvas>
+
+                </div>
+
+
+                <div class="graph">
+
+                    <div class="graphTitle">
+                        Velocity – Time
+                    </div>
+
+                    <canvas
+                        id="velocityGraph">
+                    </canvas>
+
+                </div>
+
+
+                <div class="graph">
+
+                    <div class="graphTitle">
+                        Acceleration – Time
+                    </div>
+
+                    <canvas
+                        id="accelerationGraph">
+                    </canvas>
+
+                </div>
+
+            </div>
+
+
+            <!-- INFORMATION -->
+
+            <div class="infoGrid">
+
+
+                <div class="equations">
+
+                    <h3>
+                        📐 Equations of Motion
+                    </h3>
+
+                    <div class="eq active">
+                        v = u + at
+                    </div>
+
+                    <div class="eq">
+                        s = ut + ½at²
+                    </div>
+
+                    <div class="eq">
+                        v² = u² + 2as
+                    </div>
+
+                </div>
+
+
+                <div class="explanation">
+
+                    <h3>
+                        🧠 What's happening?
+                    </h3>
+
+                    <div
+                        class="explanationText"
+                        id="explanation">
+
+                        Object प्रारम्भ में rest पर है।
+                        Acceleration के कारण velocity बढ़ रही है।
+
+                    </d
